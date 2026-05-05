@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Reset for Focus/Active Artifacts */
+* {
+  -webkit-tap-highlight-color: transparent;
+  outline: none !important;
+}
+
+*:focus {
+  outline: none !important;
+}
+
+@keyframes mesh-pulse {
+  0% { background-position: 0% 50%; opacity: 0.05; }
+  50% { background-position: 100% 50%; opacity: 0.15; }
+  100% { background-position: 0% 50%; opacity: 0.05; }
+}
+
+@keyframes pulse-fade {
+  0% { opacity: 0; transform: translateY(4px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Premium Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Global Numeric Input Fixes */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+:root {
+  /* --- THEME PRESET: VIBRANT INDIGO (Default) --- */
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 221 100% 50%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222 47% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222 47% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  /* --- THEME PRESET: PREMIUM PITCH BLACK --- */
+  --background: 0 0% 0%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 0%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 199 89% 48%; /* Premium Cyan/Sky */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 10%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 65%;
+  --accent: 0 0% 10%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 199 89% 48%;
+}
+
+@layer base {
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.animate-pulse-fade {
+  animation: pulse-fade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card {
+  @apply bg-card text-card-foreground rounded-2xl border border-border shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)];
+}
+
+.card:hover {
+  @apply border-primary/30;
+}
+
+/* Removed liquid-ghost to prevent artifacts */
+
+@layer components {
+  .input {
+    @apply w-full px-4 py-2.5 bg-background border border-input rounded-xl outline-none focus:border-primary focus-visible:ring-4 focus-visible:ring-primary/5 transition-all duration-200 placeholder:text-muted-foreground font-medium;
+  }
+  
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-black uppercase tracking-widest transition-all duration-200 disabled:opacity-50 outline-none focus-visible:ring-4 focus-visible:ring-primary/10;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground shadow-sm hover:opacity-90 border border-primary/50;
+  }
+  
+  .btn-outline {
+    @apply border border-border text-foreground bg-background hover:bg-accent hover:border-accent hover:shadow-md;
+  }
+
+  .btn-danger {
+    @apply text-destructive hover:bg-destructive/10 border border-transparent hover:border-destructive/20;
+  }
+
+  .btn-ghost {
+    @apply text-muted-foreground hover:bg-accent hover:text-accent-foreground border border-transparent hover:border-border/50;
+  }
+}
+
+@layer utilities {
+  .mesh-background {
+    background-color: hsl(var(--background));
+    background-image: 
+      radial-gradient(at 0% 0%, hsl(var(--foreground) / 0.015) 0px, transparent 50%),
+      radial-gradient(at 50% 0%, hsl(var(--foreground) / 0.01) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsl(var(--foreground) / 0.015) 0px, transparent 50%);
+    background-size: 100% 100%;
+    animation: mesh-pulse 10s ease infinite;
+  }
+
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .glass-primary {
+    @apply bg-primary/10 backdrop-blur-md border border-primary/20 text-primary;
+  }
+
+  .date-input-left {
+    position: relative;
+    padding-left: 28px !important;
+  }
+
+  .date-input-left::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 8px;
+    cursor: pointer;
+  }
+}
